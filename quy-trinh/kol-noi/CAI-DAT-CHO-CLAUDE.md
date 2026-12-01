@@ -4,13 +4,13 @@ Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy c
 
 - Gói: `kol-noi-ai` phiên bản **1.2** (13,2 MB)
 - Tải: https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/kol-noi-ai.zip
-- Mã băm SHA-256: `ed5ae1eeb44f6b4259997380e2a0f7de743b974f981653208b66575e8c609753`
+- Mã băm SHA-256: `d074ec8c6434361c0cc8e0fdd445b584a2090165496b6f457218b7e9fecb3a63`
 - Agent kèm theo: `kol-noi-cham-so-mau`, `kol-noi-giam-sat`, `kol-noi-soi-loi`, `kol-noi-soi-mat`
 
-Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash thì chạy bằng `powershell -NoProfile -Command "<lệnh>"`). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
+Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash: ghi khối lệnh ra tệp `.ps1` rồi chạy `powershell -NoProfile -ExecutionPolicy Bypass -File <tệp>`, hoặc bọc bằng nháy ĐƠN `powershell -NoProfile -Command '<lệnh>'` — nháy kép làm Bash nuốt `$`). Mỗi khối lệnh tự gán lại biến nó dùng (shell có thể mới mỗi lần). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
 
 ## Bước 1 — Báo khách
-Nói: "Em bắt đầu cài quy trình Video KOL AI nói. Thường 1–3 phút, lần đầu thêm 5–10 phút tải bộ nghe giọng (~300 MB). Anh/chị chờ em chút nhé."
+Nói: "Em bắt đầu cài quy trình Video KOL AI nói, thường 1–3 phút. Anh/chị chờ em chút nhé."
 
 ## Bước 2 — Tải gói và kiểm mã băm
 Windows:
@@ -25,7 +25,7 @@ T=~/.claude/_tai-kol-noi-ai; mkdir -p "$T"
 curl -L -o "$T/kol-noi-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/kol-noi-ai.zip"
 shasum -a 256 "$T/kol-noi-ai.zip"
 ```
-Mã băm phải đúng `ed5ae1eeb44f6b4259997380e2a0f7de743b974f981653208b66575e8c609753`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
+Mã băm phải đúng `d074ec8c6434361c0cc8e0fdd445b584a2090165496b6f457218b7e9fecb3a63`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
 
 ## Bước 3 — Kiểm bản đang có, giải nén, cài skill
 **3a. Bản đang có.** Đọc phiên bản đã cài (nếu có):
@@ -39,8 +39,8 @@ Dòng đầu có dạng `kol-noi-ai phiên bản X.Y — …`. Nếu X.Y = 1.2: 
 (Bản cũ KHÔNG được nằm trong `skills/`, nếu không Claude nạp 2 skill trùng tên.)
 
 **3c. Giải nén thẳng vào thư mục skills** (zip đã chứa sẵn thư mục `kol-noi-ai/`, nên không bị lồng):
-- Windows: `New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null; Expand-Archive -Path "$T\kol-noi-ai.zip" -DestinationPath "$env:USERPROFILE\.claude\skills" -Force` (KHÔNG dùng `tar` của Git Bash: nó không mở được zip)
-- Mac: `mkdir -p ~/.claude/skills && unzip -o -q "$T/kol-noi-ai.zip" -d ~/.claude/skills`
+- Windows: `$T = "$env:USERPROFILE\.claude\_tai-kol-noi-ai"; New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null; Expand-Archive -Path "$T\kol-noi-ai.zip" -DestinationPath "$env:USERPROFILE\.claude\skills" -Force` (KHÔNG dùng `tar` của Git Bash: nó không mở được zip)
+- Mac: `T=~/.claude/_tai-kol-noi-ai; mkdir -p ~/.claude/skills && unzip -o -q "$T/kol-noi-ai.zip" -d ~/.claude/skills`
 
 **3d. Kiểm đủ** trong `<HOME>/.claude/skills/kol-noi-ai/`: `SKILL.md`, `PHIEN-BAN.txt`, `BAI-HOC.md`, `mau/video-mau.mp4`, `mau/TO-SO-MAU.md`, thư mục `agents/` và `scripts/`. Thiếu → DỪNG, báo khách.
 
@@ -59,15 +59,15 @@ for f in ~/.claude/skills/kol-noi-ai/agents/*.md; do n=$(basename "$f"); [ -f "$
 Xong xóa thư mục tạm `<HOME>/.claude/_tai-kol-noi-ai` (chỉ thư mục tạm này).
 
 ## Bước 5 — Kiểm công cụ trên máy
-1. **Python 3.9+**: Windows `(Get-Command python -ErrorAction SilentlyContinue).Source` rồi `python --version`; Mac `python3 --version`. Windows: không có, hoặc đường dẫn chứa `WindowsApps` = CHƯA có.
+1. **Python 3.10+**: Windows `(Get-Command python -ErrorAction SilentlyContinue).Source` rồi `python --version`; Mac `python3 --version`. Windows: không có, hoặc đường dẫn chứa `WindowsApps` = CHƯA có.
 2. **ffmpeg**: `ffmpeg -version`.
 3. **Thiếu Python hoặc ffmpeg**: cài không cần quyền quản trị — Windows `winget install Python.Python.3.12 --scope user` / `winget install Gyan.FFmpeg --scope user`; Mac `brew install python ffmpeg` (chưa có Homebrew: nói khách cài từ https://brew.sh). Cài xong, lệnh mới chưa nhận ngay trong phiên này → nói khách: "Anh/chị đóng ứng dụng Claude, mở lại, rồi dán lại đúng câu cài lúc nãy; em sẽ làm tiếp (phần đã cài sẽ tự bỏ qua)." rồi DỪNG ở đây.
-4. **Thư viện Python**: `python -m pip install --user numpy pillow opencv-python-headless faster-whisper` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Gói này tải thêm bộ nghe giọng khoảng 300 MB: TRƯỚC khi chạy, nói khách "Em đang tải bộ nghe giọng, mất vài phút, máy không treo đâu ạ".
-5. **Tự kiểm của gói**: `python -X utf8 "<HOME>/.claude/skills/kol-noi-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
+4. **Thư viện Python**: `python -m pip install --user numpy pillow opencv-python-headless faster-whisper` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Gói này cần thêm thư viện nghe giọng (vài chục MB). Lưu ý báo khách ở Bước 8: video ĐẦU TIÊN sẽ tự tải thêm bộ nghe giọng (~1,5 GB máy không card, ~3 GB máy có card NVIDIA), lần đó lâu hơn 10–20 phút. Máy RAM dưới 8 GB: khi làm video đặt biến môi trường `KOL_WHISPER=small` trước khi chạy lệnh dựng.
+5. **Tự kiểm của gói**: `python -I -X utf8 "<HOME>/.claude/skills/kol-noi-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
 
 ## Bước 6 — Trình duyệt và Muse
 Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in Chrome**.
-- Tìm công cụ `mcp__claude-in-chrome__*` (ToolSearch "claude-in-chrome"), gọi danh sách trình duyệt đã kết nối. Có ít nhất 1 → "Chrome: đã kết nối" (KHÔNG chọn hay mở trình duyệt nào lúc cài; khi làm video mới chọn).
+- Tìm công cụ `mcp__claude-in-chrome__*` (ToolSearch "claude-in-chrome"), gọi danh sách trình duyệt đã kết nối. Có ít nhất 1 → "Chrome: đã kết nối" (KHÔNG chọn hay mở trình duyệt nào lúc cài). Có từ 2 trình duyệt trở lên → nhắc khách: khi làm video, em sẽ hỏi anh/chị dùng Chrome nào (chọn cái đã đăng nhập Muse).
 - Không có công cụ hoặc không có trình duyệt nào → hướng dẫn khách: (1) mở Chrome, (2) vào https://claude.ai/chrome cài tiện ích "Claude in Chrome", (3) đăng nhập tiện ích bằng tài khoản Claude.
 - Muse: lúc cài KHÔNG kiểm được khách đã đăng nhập chưa → luôn nhắc khách "trong Chrome mở https://muse.ai và đăng nhập tài khoản Muse của anh/chị (nếu chưa)".
 - KHÔNG đăng nhập hộ, không gõ mật khẩu, không mua gói.

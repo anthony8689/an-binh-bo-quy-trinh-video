@@ -7,10 +7,10 @@ Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy c
 - Mã băm SHA-256: `231cb04db868e4f6080fef6cf35fe2e71f6d892c66e637d196c13853f4789c37`
 - Agent kèm theo: `phoi-do-cham-dung`, `phoi-do-giam-sat`, `phoi-do-soi-mat`, `phoi-do-soi-trang-phuc`, `phoi-do-thiet-ke`
 
-Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash thì chạy bằng `powershell -NoProfile -Command "<lệnh>"`). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
+Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash: ghi khối lệnh ra tệp `.ps1` rồi chạy `powershell -NoProfile -ExecutionPolicy Bypass -File <tệp>`, hoặc bọc bằng nháy ĐƠN `powershell -NoProfile -Command '<lệnh>'` — nháy kép làm Bash nuốt `$`). Mỗi khối lệnh tự gán lại biến nó dùng (shell có thể mới mỗi lần). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
 
 ## Bước 1 — Báo khách
-Nói: "Em bắt đầu cài quy trình Video ảnh phối đồ. Thường 1–3 phút. Anh/chị chờ em chút nhé."
+Nói: "Em bắt đầu cài quy trình Video ảnh phối đồ, thường 1–3 phút. Anh/chị chờ em chút nhé."
 
 ## Bước 2 — Tải gói và kiểm mã băm
 Windows:
@@ -39,8 +39,8 @@ Dòng đầu có dạng `phoi-do-ai phiên bản X.Y — …`. Nếu X.Y = 1.2: 
 (Bản cũ KHÔNG được nằm trong `skills/`, nếu không Claude nạp 2 skill trùng tên.)
 
 **3c. Giải nén thẳng vào thư mục skills** (zip đã chứa sẵn thư mục `phoi-do-ai/`, nên không bị lồng):
-- Windows: `New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null; Expand-Archive -Path "$T\phoi-do-ai.zip" -DestinationPath "$env:USERPROFILE\.claude\skills" -Force` (KHÔNG dùng `tar` của Git Bash: nó không mở được zip)
-- Mac: `mkdir -p ~/.claude/skills && unzip -o -q "$T/phoi-do-ai.zip" -d ~/.claude/skills`
+- Windows: `$T = "$env:USERPROFILE\.claude\_tai-phoi-do-ai"; New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null; Expand-Archive -Path "$T\phoi-do-ai.zip" -DestinationPath "$env:USERPROFILE\.claude\skills" -Force` (KHÔNG dùng `tar` của Git Bash: nó không mở được zip)
+- Mac: `T=~/.claude/_tai-phoi-do-ai; mkdir -p ~/.claude/skills && unzip -o -q "$T/phoi-do-ai.zip" -d ~/.claude/skills`
 
 **3d. Kiểm đủ** trong `<HOME>/.claude/skills/phoi-do-ai/`: `SKILL.md`, `PHIEN-BAN.txt`, `BAI-HOC.md`, `mau/video-mau.mp4`, `mau/TO-SO-MAU.md`, thư mục `agents/` và `scripts/`. Thiếu → DỪNG, báo khách.
 
@@ -63,11 +63,11 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-phoi-do-ai` (chỉ thư mục t�
 2. **ffmpeg**: `ffmpeg -version`.
 3. **Thiếu Python hoặc ffmpeg**: cài không cần quyền quản trị — Windows `winget install Python.Python.3.12 --scope user` / `winget install Gyan.FFmpeg --scope user`; Mac `brew install python ffmpeg` (chưa có Homebrew: nói khách cài từ https://brew.sh). Cài xong, lệnh mới chưa nhận ngay trong phiên này → nói khách: "Anh/chị đóng ứng dụng Claude, mở lại, rồi dán lại đúng câu cài lúc nãy; em sẽ làm tiếp (phần đã cài sẽ tự bỏ qua)." rồi DỪNG ở đây.
 4. **Thư viện Python**: `python -m pip install --user numpy pillow` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`).
-5. **Tự kiểm của gói**: `python -X utf8 "<HOME>/.claude/skills/phoi-do-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
+5. **Tự kiểm của gói**: `python -I -X utf8 "<HOME>/.claude/skills/phoi-do-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
 
 ## Bước 6 — Trình duyệt và Muse
 Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in Chrome**.
-- Tìm công cụ `mcp__claude-in-chrome__*` (ToolSearch "claude-in-chrome"), gọi danh sách trình duyệt đã kết nối. Có ít nhất 1 → "Chrome: đã kết nối" (KHÔNG chọn hay mở trình duyệt nào lúc cài; khi làm video mới chọn).
+- Tìm công cụ `mcp__claude-in-chrome__*` (ToolSearch "claude-in-chrome"), gọi danh sách trình duyệt đã kết nối. Có ít nhất 1 → "Chrome: đã kết nối" (KHÔNG chọn hay mở trình duyệt nào lúc cài). Có từ 2 trình duyệt trở lên → nhắc khách: khi làm video, em sẽ hỏi anh/chị dùng Chrome nào (chọn cái đã đăng nhập Muse).
 - Không có công cụ hoặc không có trình duyệt nào → hướng dẫn khách: (1) mở Chrome, (2) vào https://claude.ai/chrome cài tiện ích "Claude in Chrome", (3) đăng nhập tiện ích bằng tài khoản Claude.
 - Muse: lúc cài KHÔNG kiểm được khách đã đăng nhập chưa → luôn nhắc khách "trong Chrome mở https://muse.ai và đăng nhập tài khoản Muse của anh/chị (nếu chưa)".
 - KHÔNG đăng nhập hộ, không gõ mật khẩu, không mua gói.
