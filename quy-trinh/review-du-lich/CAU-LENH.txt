@@ -1,0 +1,1 @@
+Hãy cài quy trình Video review du lịch / địa danh của An Bình: đọc và làm đúng từng bước trong https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/review-du-lich/CAI-DAT-CHO-CLAUDE.md
