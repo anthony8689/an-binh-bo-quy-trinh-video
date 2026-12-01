@@ -72,8 +72,12 @@ Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in
 - Muse: lúc cài KHÔNG kiểm được khách đã đăng nhập chưa → luôn nhắc khách "trong Chrome mở https://muse.ai và đăng nhập tài khoản Muse của anh/chị (nếu chưa)".
 - KHÔNG đăng nhập hộ, không gõ mật khẩu, không mua gói.
 
-## Bước 7 — Cho khách xem video mẫu
-Video mẫu: `<HOME>/.claude/skills/gioi-thieu-doanh-nghiep-ai/mau/video-mau.mp4` (tờ so từng cảnh: `mau/TO-SO-MAU.md`). Mở bằng: Windows `Start-Process "$env:USERPROFILE\.claude\skills\gioi-thieu-doanh-nghiep-ai\mau\video-mau.mp4"`; Mac `open ~/.claude/skills/gioi-thieu-doanh-nghiep-ai/mau/video-mau.mp4`. Nói: "Đây là video mẫu, video của anh/chị sẽ ra giống như vậy."
+## Bước 7 — Đặt video mẫu vào thư mục của khách và cho xem
+Video mẫu gốc: `<HOME>/.claude/skills/gioi-thieu-doanh-nghiep-ai/mau/` (`video-mau.mp4`, có gói thêm `video-mau-2.mp4` / `video-mau-edit.mp4`; tờ so từng cảnh `TO-SO-MAU.md`).
+CHÉP các video mẫu + `TO-SO-MAU.md` vào thư mục làm việc khách đang mở Claude (thư mục hiện tại), trong thư mục con `VIDEO MAU - Video giới thiệu trường học - doanh nghiệp`:
+- Windows: `$M = Join-Path (Get-Location) "VIDEO MAU - Video giới thiệu trường học - doanh nghiệp"; New-Item -ItemType Directory -Force -Path $M | Out-Null; Copy-Item "$env:USERPROFILE\.claude\skills\gioi-thieu-doanh-nghiep-ai\mau\*.mp4","$env:USERPROFILE\.claude\skills\gioi-thieu-doanh-nghiep-ai\mau\TO-SO-MAU.md" $M`
+- Mac: `M="$PWD/VIDEO MAU - Video giới thiệu trường học - doanh nghiệp"; mkdir -p "$M"; cp ~/.claude/skills/gioi-thieu-doanh-nghiep-ai/mau/*.mp4 ~/.claude/skills/gioi-thieu-doanh-nghiep-ai/mau/TO-SO-MAU.md "$M/"`
+Rồi mở video cho khách xem (Windows `Start-Process (Join-Path $M "video-mau.mp4")`; Mac `open "$M/video-mau.mp4"`) và nói: "Em đã để video mẫu trong thư mục **VIDEO MAU - Video giới thiệu trường học - doanh nghiệp** ngay chỗ anh/chị đang làm. Video của anh/chị sẽ ra giống như vậy."
 
 ## Bước 8 — Báo khách
 Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì ghi "sẵn sàng", không bảo khách làm lại):
@@ -82,7 +86,7 @@ Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì 
 > - Máy: (đủ / còn thiếu: …) · Dựng video bằng: (card NVIDIA / CPU)
 > - Chrome: (đã kết nối / anh/chị cần cài tiện ích Claude in Chrome: …)
 > - Muse: nhớ đăng nhập https://muse.ai trong Chrome trước khi làm video.
-> - Video mẫu: (đường dẫn)
+> - Video mẫu: thư mục **VIDEO MAU - Video giới thiệu trường học - doanh nghiệp** (ngay trong thư mục anh/chị đang làm)
 >
 > **Cách dùng:**
 > 1. Tạo một thư mục làm việc (vd Documents\Video gioi thieu), chép vào đó logo, ảnh cổng/mặt tiền, video thật (Fanpage, Reels), tài liệu giới thiệu.

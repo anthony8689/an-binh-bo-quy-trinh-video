@@ -68,8 +68,12 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-quay-khoa-hoc-ai` (chỉ thư m�
 ## Bước 6 — Trình duyệt quay và bộ dựng
 Gói này KHÔNG dùng Muse hay Claude in Chrome: quay màn hình bằng Playwright với Google Chrome có sẵn trên máy. Kiểm có Google Chrome (Windows: thư mục `Program Files\Google\Chrome`; Mac: `/Applications/Google Chrome.app`); chưa có thì nói khách cài từ https://www.google.com/chrome. Kiểm Node.js (`node --version`); có rồi thì chạy `python -X utf8 "<HOME>/.claude/skills/quay-khoa-hoc-ai/scripts/kiem_may.py" --cai-remotion` (tải ~400 MB, báo khách trước "em đang tải bộ dựng video, mất vài phút").
 
-## Bước 7 — Cho khách xem video mẫu
-Video mẫu: `<HOME>/.claude/skills/quay-khoa-hoc-ai/mau/video-mau.mp4` (tờ so từng cảnh: `mau/TO-SO-MAU.md`). Mở bằng: Windows `Start-Process "$env:USERPROFILE\.claude\skills\quay-khoa-hoc-ai\mau\video-mau.mp4"`; Mac `open ~/.claude/skills/quay-khoa-hoc-ai/mau/video-mau.mp4`. Nói: "Đây là video mẫu, video của anh/chị sẽ ra giống như vậy."
+## Bước 7 — Đặt video mẫu vào thư mục của khách và cho xem
+Video mẫu gốc: `<HOME>/.claude/skills/quay-khoa-hoc-ai/mau/` (`video-mau.mp4`, có gói thêm `video-mau-2.mp4` / `video-mau-edit.mp4`; tờ so từng cảnh `TO-SO-MAU.md`).
+CHÉP các video mẫu + `TO-SO-MAU.md` vào thư mục làm việc khách đang mở Claude (thư mục hiện tại), trong thư mục con `VIDEO MAU - Video bài khóa học quay màn hình`:
+- Windows: `$M = Join-Path (Get-Location) "VIDEO MAU - Video bài khóa học quay màn hình"; New-Item -ItemType Directory -Force -Path $M | Out-Null; Copy-Item "$env:USERPROFILE\.claude\skills\quay-khoa-hoc-ai\mau\*.mp4","$env:USERPROFILE\.claude\skills\quay-khoa-hoc-ai\mau\TO-SO-MAU.md" $M`
+- Mac: `M="$PWD/VIDEO MAU - Video bài khóa học quay màn hình"; mkdir -p "$M"; cp ~/.claude/skills/quay-khoa-hoc-ai/mau/*.mp4 ~/.claude/skills/quay-khoa-hoc-ai/mau/TO-SO-MAU.md "$M/"`
+Rồi mở video cho khách xem (Windows `Start-Process (Join-Path $M "video-mau.mp4")`; Mac `open "$M/video-mau.mp4"`) và nói: "Em đã để video mẫu trong thư mục **VIDEO MAU - Video bài khóa học quay màn hình** ngay chỗ anh/chị đang làm. Video của anh/chị sẽ ra giống như vậy."
 
 ## Bước 8 — Báo khách
 Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì ghi "sẵn sàng", không bảo khách làm lại):
@@ -78,7 +82,7 @@ Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì 
 > - Máy: (đủ / còn thiếu: …) · Dựng video bằng: (card NVIDIA / CPU)
 > - Bộ dựng: (Node.js + Remotion đã cài / anh/chị cần cài Node.js: …) · Chrome: (có / cần cài)
 > - Giọng đọc: mặc định giọng Microsoft miễn phí; muốn giọng riêng thì đặt khóa ElevenLabs của anh/chị (em hướng dẫn khi làm bài đầu).
-> - Video mẫu: (đường dẫn)
+> - Video mẫu: thư mục **VIDEO MAU - Video bài khóa học quay màn hình** (ngay trong thư mục anh/chị đang làm)
 >
 > **Cách dùng:**
 > 1. Mở một chat Claude MỚI (tab Code) trong thư mục anh/chị để khóa học, gõ:  Quay bài 01 khóa "ChatGPT cho dân văn phòng": cách viết email trả lời khách

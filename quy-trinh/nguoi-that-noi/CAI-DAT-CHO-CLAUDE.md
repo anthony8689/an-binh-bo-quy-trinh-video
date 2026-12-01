@@ -68,8 +68,12 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-nguoi-that-noi-ai` (chỉ thư m
 ## Bước 6 — Bộ dựng
 Gói này KHÔNG dùng Muse hay Claude in Chrome (khách tự quay video của mình). Kiểm Node.js (`node --version`). Nếu Bước 5 báo thiếu "engine dựng": báo khách "em đang cài bộ dựng video, mất vài phút" rồi chạy `python -X utf8 "<HOME>/.claude/skills/nguoi-that-noi-ai/scripts/cai_dat.py"` (KHÔNG cần đối số), xong chạy lại kiem_may.py tới khi mã 0.
 
-## Bước 7 — Cho khách xem video mẫu
-Video mẫu: `<HOME>/.claude/skills/nguoi-that-noi-ai/mau/video-mau.mp4` (tờ so từng cảnh: `mau/TO-SO-MAU.md`). Mở bằng: Windows `Start-Process "$env:USERPROFILE\.claude\skills\nguoi-that-noi-ai\mau\video-mau.mp4"`; Mac `open ~/.claude/skills/nguoi-that-noi-ai/mau/video-mau.mp4`. Nói: "Đây là video mẫu, video của anh/chị sẽ ra giống như vậy."
+## Bước 7 — Đặt video mẫu vào thư mục của khách và cho xem
+Video mẫu gốc: `<HOME>/.claude/skills/nguoi-that-noi-ai/mau/` (`video-mau.mp4`, có gói thêm `video-mau-2.mp4` / `video-mau-edit.mp4`; tờ so từng cảnh `TO-SO-MAU.md`).
+CHÉP các video mẫu + `TO-SO-MAU.md` vào thư mục làm việc khách đang mở Claude (thư mục hiện tại), trong thư mục con `VIDEO MAU - Video người thật nói va edit video quay thô`:
+- Windows: `$M = Join-Path (Get-Location) "VIDEO MAU - Video người thật nói va edit video quay thô"; New-Item -ItemType Directory -Force -Path $M | Out-Null; Copy-Item "$env:USERPROFILE\.claude\skills\nguoi-that-noi-ai\mau\*.mp4","$env:USERPROFILE\.claude\skills\nguoi-that-noi-ai\mau\TO-SO-MAU.md" $M`
+- Mac: `M="$PWD/VIDEO MAU - Video người thật nói va edit video quay thô"; mkdir -p "$M"; cp ~/.claude/skills/nguoi-that-noi-ai/mau/*.mp4 ~/.claude/skills/nguoi-that-noi-ai/mau/TO-SO-MAU.md "$M/"`
+Rồi mở video cho khách xem (Windows `Start-Process (Join-Path $M "video-mau.mp4")`; Mac `open "$M/video-mau.mp4"`) và nói: "Em đã để video mẫu trong thư mục **VIDEO MAU - Video người thật nói va edit video quay thô** ngay chỗ anh/chị đang làm. Video của anh/chị sẽ ra giống như vậy."
 
 ## Bước 8 — Báo khách
 Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì ghi "sẵn sàng", không bảo khách làm lại):
@@ -78,7 +82,7 @@ Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì 
 > - Máy: (đủ / còn thiếu: …) · Dựng video bằng: (card NVIDIA / CPU)
 > - Bộ dựng: (Node.js + bộ dựng đã cài / anh/chị cần cài: …)
 > - Giọng: anh/chị tự quay mặt mình; muốn giọng nhân bản thì đặt khóa của anh/chị (em hướng dẫn khi làm video đầu).
-> - Video mẫu: (đường dẫn)
+> - Video mẫu: thư mục **VIDEO MAU - Video người thật nói va edit video quay thô** (ngay trong thư mục anh/chị đang làm)
 >
 > **Cách dùng:**
 > 1. Mở một chat Claude MỚI (tab Code, chọn thư mục làm việc, vd Documents\Video), thả file vừa quay vào thư mục đó rồi gõ:  Edit video <tên file> cho tôi, dài 30 giây
