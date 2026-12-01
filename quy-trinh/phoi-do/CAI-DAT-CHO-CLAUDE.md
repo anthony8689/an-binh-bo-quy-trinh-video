@@ -2,9 +2,9 @@
 
 Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy của khách. Khách vừa dán một câu nhờ bạn cài quy trình này. Làm ĐÚNG từng bước dưới đây theo thứ tự, tự chạy lệnh, KHÔNG bắt khách gõ lệnh. Nói với khách bằng tiếng Việt, xưng "em", gọi "anh/chị", câu ngắn, không thuật ngữ. Ghi nhớ kết quả từng bước để điền tin báo ở Bước 8.
 
-- Gói: `phoi-do-ai` phiên bản **1.2** (13,9 MB)
+- Gói: `phoi-do-ai` phiên bản **1.2** (9,2 MB)
 - Tải: https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/phoi-do/phoi-do-ai.zip
-- Mã băm SHA-256: `231cb04db868e4f6080fef6cf35fe2e71f6d892c66e637d196c13853f4789c37`
+- Mã băm SHA-256: `57d391b95e56a3ea6079e7d15c0def8349ffbb6fdb5cff3f34f73c1f612bbf88`
 - Agent kèm theo: `phoi-do-cham-dung`, `phoi-do-giam-sat`, `phoi-do-soi-mat`, `phoi-do-soi-trang-phuc`, `phoi-do-thiet-ke`
 
 Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash: ghi khối lệnh ra tệp `.ps1` rồi chạy `powershell -NoProfile -ExecutionPolicy Bypass -File <tệp>`, hoặc bọc bằng nháy ĐƠN `powershell -NoProfile -Command '<lệnh>'` — nháy kép làm Bash nuốt `$`). Mỗi khối lệnh tự gán lại biến nó dùng (shell có thể mới mỗi lần). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
@@ -25,7 +25,7 @@ T=~/.claude/_tai-phoi-do-ai; mkdir -p "$T"
 curl -L -o "$T/phoi-do-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/phoi-do/phoi-do-ai.zip"
 shasum -a 256 "$T/phoi-do-ai.zip"
 ```
-Mã băm phải đúng `231cb04db868e4f6080fef6cf35fe2e71f6d892c66e637d196c13853f4789c37`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
+Mã băm phải đúng `57d391b95e56a3ea6079e7d15c0def8349ffbb6fdb5cff3f34f73c1f612bbf88`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
 
 ## Bước 3 — Kiểm bản đang có, giải nén, cài skill
 **3a. Bản đang có.** Đọc phiên bản đã cài (nếu có):
