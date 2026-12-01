@@ -31,7 +31,7 @@ Mã băm phải đúng `d074ec8c6434361c0cc8e0fdd445b584a2090165496b6f457218b7e9
 **3a. Bản đang có.** Đọc phiên bản đã cài (nếu có):
 - Windows: `$P="$env:USERPROFILE\.claude\skills\kol-noi-ai\PHIEN-BAN.txt"; if (Test-Path $P) { Get-Content $P -Encoding UTF8 -TotalCount 1 }`
 - Mac: `head -1 ~/.claude/skills/kol-noi-ai/PHIEN-BAN.txt 2>/dev/null`
-Dòng đầu có dạng `kol-noi-ai phiên bản X.Y — …`. Nếu X.Y = 1.2: ghi "đã cài bản mới nhất", xóa thư mục tạm, nhảy tới **Bước 5** (vẫn kiểm máy và báo khách). Khác hoặc chưa có → làm tiếp 3b.
+Dòng đầu có dạng `kol-noi-ai phiên bản X.Y — …`. Nếu X.Y = 1.2: ghi "đã cài bản mới nhất", bỏ 3b–3c, làm tiếp 3d và **Bước 4** (chép lại agent phòng khi bị xóa), rồi Bước 5–8. Khác hoặc chưa có → làm tiếp 3b.
 
 **3b. Dời bản cũ (nếu có), không xóa:**
 - Windows: `$D="$env:USERPROFILE\.claude\skills\kol-noi-ai"; $C="$env:USERPROFILE\.claude\skill-ban-cu"; if (Test-Path $D) { New-Item -ItemType Directory -Force -Path $C | Out-Null; Move-Item $D "$C\kol-noi-ai-$(Get-Date -Format yyyyMMdd-HHmmss)" }`
@@ -63,7 +63,7 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-kol-noi-ai` (chỉ thư mục t�
 2. **ffmpeg**: `ffmpeg -version`.
 3. **Thiếu Python hoặc ffmpeg**: cài không cần quyền quản trị — Windows `winget install Python.Python.3.12 --scope user` / `winget install Gyan.FFmpeg --scope user`; Mac `brew install python ffmpeg` (chưa có Homebrew: nói khách cài từ https://brew.sh). Cài xong, lệnh mới chưa nhận ngay trong phiên này → nói khách: "Anh/chị đóng ứng dụng Claude, mở lại, rồi dán lại đúng câu cài lúc nãy; em sẽ làm tiếp (phần đã cài sẽ tự bỏ qua)." rồi DỪNG ở đây.
 4. **Thư viện Python**: `python -m pip install --user numpy pillow opencv-python-headless faster-whisper` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Gói này cần thêm thư viện nghe giọng (vài chục MB). Lưu ý báo khách ở Bước 8: video ĐẦU TIÊN sẽ tự tải thêm bộ nghe giọng (~1,5 GB máy không card, ~3 GB máy có card NVIDIA), lần đó lâu hơn 10–20 phút. Máy RAM dưới 8 GB: khi làm video đặt biến môi trường `KOL_WHISPER=small` trước khi chạy lệnh dựng.
-5. **Tự kiểm của gói**: `python -I -X utf8 "<HOME>/.claude/skills/kol-noi-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
+5. **Tự kiểm của gói**: `python -X utf8 "<HOME>/.claude/skills/kol-noi-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
 
 ## Bước 6 — Trình duyệt và Muse
 Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in Chrome**.
