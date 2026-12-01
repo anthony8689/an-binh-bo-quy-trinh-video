@@ -6,7 +6,7 @@ Quy trình làm video bằng AI của An Bình AI. **Cách cài:** mở Claude (
 |---|---|---|
 | Video ảnh phối đồ | 1.2 | Hãy cài quy trình Video ảnh phối đồ của An Bình: đọc và làm đúng từng bước trong https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/phoi-do/CAI-DAT-CHO-CLAUDE.md |
 | Video KOL AI nói | 1.2 | Hãy cài quy trình Video KOL AI nói của An Bình: đọc và làm đúng từng bước trong https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/CAI-DAT-CHO-CLAUDE.md |
-| Video review du lịch / địa danh | 1.0 | Hãy cài quy trình Video review du lịch / địa danh của An Bình: đọc và làm đúng từng bước trong https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/review-du-lich/CAI-DAT-CHO-CLAUDE.md |
+| Video review du lịch / địa danh | 1.1 | Hãy cài quy trình Video review du lịch / địa danh của An Bình: đọc và làm đúng từng bước trong https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/review-du-lich/CAI-DAT-CHO-CLAUDE.md |
 | Video review resort / khu nghỉ | sắp có | — |
 | Video giới thiệu trường học / doanh nghiệp | sắp có | — |
 

@@ -2,9 +2,9 @@
 
 Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy của khách. Khách vừa dán một câu nhờ bạn cài quy trình này. Làm ĐÚNG từng bước dưới đây theo thứ tự, tự chạy lệnh, KHÔNG bắt khách gõ lệnh. Nói với khách bằng tiếng Việt, xưng "em", gọi "anh/chị", câu ngắn, không thuật ngữ. Ghi nhớ kết quả từng bước để điền tin báo ở Bước 8.
 
-- Gói: `review-du-lich-ai` phiên bản **1.0** (21,5 MB)
+- Gói: `review-du-lich-ai` phiên bản **1.1** (21,5 MB)
 - Tải: https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/review-du-lich/review-du-lich-ai.zip
-- Mã băm SHA-256: `66906161ee58d3957ed46344c985bf07b8c04cd40188f57f7394db1135500b8a`
+- Mã băm SHA-256: `aca4975df24dfd32373838ea3504bd24226b5552f1c1cd6b5c076d648a2900ca`
 - Agent kèm theo: `review-du-lich-cham-so-mau`, `review-du-lich-giam-sat`, `review-du-lich-soi-loi`, `review-du-lich-soi-mat`
 
 Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash: ghi khối lệnh ra tệp `.ps1` rồi chạy `powershell -NoProfile -ExecutionPolicy Bypass -File <tệp>`, hoặc bọc bằng nháy ĐƠN `powershell -NoProfile -Command '<lệnh>'` — nháy kép làm Bash nuốt `$`). Mỗi khối lệnh tự gán lại biến nó dùng (shell có thể mới mỗi lần). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
@@ -25,13 +25,13 @@ T=~/.claude/_tai-review-du-lich-ai; mkdir -p "$T"
 curl -L -o "$T/review-du-lich-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/review-du-lich/review-du-lich-ai.zip"
 shasum -a 256 "$T/review-du-lich-ai.zip"
 ```
-Mã băm phải đúng `66906161ee58d3957ed46344c985bf07b8c04cd40188f57f7394db1135500b8a`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
+Mã băm phải đúng `aca4975df24dfd32373838ea3504bd24226b5552f1c1cd6b5c076d648a2900ca`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
 
 ## Bước 3 — Kiểm bản đang có, giải nén, cài skill
 **3a. Bản đang có.** Đọc phiên bản đã cài (nếu có):
-- Windows: `$P="$env:USERPROFILE\.claude\skills\review-du-lich-ai\PHIEN-BAN.txt"; if (Test-Path $P) { Get-Content $P -Encoding UTF8 -TotalCount 1 }`
+- Windows: `$P="$env:USERPROFILE\.claude\skills\review-du-lich-ai\PHIEN-BAN.txt"; if (Test-Path $P) { ([IO.File]::ReadAllLines($P,[Text.Encoding]::UTF8))[0] }` (cách này giữ đúng dấu tiếng Việt)
 - Mac: `head -1 ~/.claude/skills/review-du-lich-ai/PHIEN-BAN.txt 2>/dev/null`
-Dòng đầu có dạng `review-du-lich-ai phiên bản X.Y — …`. Nếu X.Y = 1.0: ghi "đã cài bản mới nhất", bỏ 3b–3c, làm tiếp 3d và **Bước 4** (chép lại agent phòng khi bị xóa), rồi Bước 5–8. Khác hoặc chưa có → làm tiếp 3b.
+Dòng đầu có dạng `review-du-lich-ai phiên bản X.Y — …`. Nếu X.Y = 1.1: ghi "đã cài bản mới nhất", bỏ 3b–3c, làm tiếp 3d và **Bước 4** (chép lại agent phòng khi bị xóa), rồi Bước 5–8. Khác hoặc chưa có → làm tiếp 3b.
 
 **3b. Dời bản cũ (nếu có), không xóa:**
 - Windows: `$D="$env:USERPROFILE\.claude\skills\review-du-lich-ai"; $C="$env:USERPROFILE\.claude\skill-ban-cu"; if (Test-Path $D) { New-Item -ItemType Directory -Force -Path $C | Out-Null; Move-Item $D "$C\review-du-lich-ai-$(Get-Date -Format yyyyMMdd-HHmmss)" }`
@@ -62,7 +62,7 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-review-du-lich-ai` (chỉ thư m
 1. **Python 3.10+**: Windows `(Get-Command python -ErrorAction SilentlyContinue).Source` rồi `python --version`; Mac `python3 --version`. Windows: không có, hoặc đường dẫn chứa `WindowsApps` = CHƯA có.
 2. **ffmpeg**: `ffmpeg -version`.
 3. **Thiếu Python hoặc ffmpeg**: cài không cần quyền quản trị — Windows `winget install Python.Python.3.12 --scope user` / `winget install Gyan.FFmpeg --scope user`; Mac `brew install python ffmpeg` (chưa có Homebrew: nói khách cài từ https://brew.sh). Cài xong, lệnh mới chưa nhận ngay trong phiên này → nói khách: "Anh/chị đóng ứng dụng Claude, mở lại, rồi dán lại đúng câu cài lúc nãy; em sẽ làm tiếp (phần đã cài sẽ tự bỏ qua)." rồi DỪNG ở đây.
-4. **Thư viện Python**: `python -m pip install --user numpy pillow opencv-python-headless mediapipe faster-whisper` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Gói này cần thêm thư viện soi mặt và nghe giọng (vài trăm MB): TRƯỚC khi chạy, nói khách "Em đang tải bộ soi mặt và nghe giọng, mất vài phút, máy không treo đâu ạ". Video đầu tiên còn tự tải thêm bộ nghe giọng (~1,5–3 GB).
+4. **Thư viện Python**: `python -m pip install --user numpy pillow opencv-python-headless mediapipe faster-whisper` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Thư viện đã có sẵn thì pip tự bỏ qua trong vài giây, vẫn cứ chạy. Gói này cần thêm thư viện soi mặt và nghe giọng (vài trăm MB): TRƯỚC khi chạy, nói khách "Em đang tải bộ soi mặt và nghe giọng, mất vài phút, máy không treo đâu ạ". Video đầu tiên còn tự tải thêm bộ nghe giọng (~1,5–3 GB).
 5. **Tự kiểm của gói**: `python -X utf8 "<HOME>/.claude/skills/review-du-lich-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
 
 ## Bước 6 — Trình duyệt và Muse
@@ -78,7 +78,7 @@ Video mẫu: `<HOME>/.claude/skills/review-du-lich-ai/mau/video-mau.mp4` (tờ s
 ## Bước 8 — Báo khách
 Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì ghi "sẵn sàng", không bảo khách làm lại):
 
-> Em đã cài xong **Video review du lịch / địa danh** (bản 1.0).
+> Em đã cài xong **Video review du lịch / địa danh** (bản 1.1).
 > - Máy: (đủ / còn thiếu: …) · Dựng video bằng: (card NVIDIA / CPU)
 > - Chrome: (đã kết nối / anh/chị cần cài tiện ích Claude in Chrome: …)
 > - Muse: nhớ đăng nhập https://muse.ai trong Chrome trước khi làm video.
