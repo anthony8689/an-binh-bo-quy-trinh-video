@@ -1,0 +1,3 @@
+Dán vào PowerShell (không cần quyền quản trị). Chạy lại cùng câu = cập nhật:
+
+$w=New-Object Net.WebClient;$w.Encoding=[Text.Encoding]::UTF8;& ([scriptblock]::Create($w.DownloadString('https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/cai-bo-quy-trinh.ps1').TrimStart([char]0xFEFF)))

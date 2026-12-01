@@ -6,7 +6,7 @@
 #   powershell -ExecutionPolicy Bypass -File cai-bo-quy-trinh.ps1 -DanhMuc <đường dẫn danh-muc.json> -ThuMucCai <thư mục>\.claude\skills
 # Chạy lại cùng câu lệnh = cập nhật: gói nào có phiên bản mới mới cài lại, bản cũ dời sang .claude\skill-ban-cu\.
 param(
-    [string]$DanhMuc = "__LINK_DANH_MUC__",
+    [string]$DanhMuc = "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/danh-muc.json",
     [string]$ThuMucCai = "",
     [switch]$CaiLaiHet
 )

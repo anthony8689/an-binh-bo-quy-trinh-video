@@ -5,8 +5,8 @@
  "ngay": "01/12/2026",
  "nen_tang": {
   "tep": "bo-quy-trinh-video-an-binh-1.0.zip",
-  "url": "bo-quy-trinh-video-an-binh-1.0.zip",
-  "sha256": "9651d49b4567236befdc16254876079eb1d89b4f29ac94f6ba37f41f295c0544",
+  "url": "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/bo-quy-trinh-video-an-binh-1.0.zip",
+  "sha256": "03f4ea45d6bcf1c0440c6f5905867a2183c391385491699548d3041c50e4969b",
   "kich_thuoc": 27106125
  },
  "goi": [
@@ -17,7 +17,7 @@
    "tep": "goi/phoi-do-ai-1.1.zip",
    "sha256": "cd452d85b83be1f5b99419666243619f27242c928fc28d3d4a760ee2779847bc",
    "kich_thuoc": 13891944,
-   "url": "bo-quy-trinh-video-an-binh-1.0.zip"
+   "url": "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/bo-quy-trinh-video-an-binh-1.0.zip"
   },
   {
    "ten": "kol-noi-ai",
@@ -26,7 +26,7 @@
    "tep": "goi/kol-noi-ai-1.1.zip",
    "sha256": "8f36148c948a21122838dbce2ba28c28c285e8394c7def282be360ef67b40a04",
    "kich_thuoc": 13213661,
-   "url": "bo-quy-trinh-video-an-binh-1.0.zip"
+   "url": "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/bo-quy-trinh-video-an-binh-1.0.zip"
   }
  ],
  "chua_co": [
