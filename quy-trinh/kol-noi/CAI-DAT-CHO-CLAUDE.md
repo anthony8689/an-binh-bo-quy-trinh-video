@@ -1,69 +1,92 @@
 # Cài quy trình "Video KOL AI nói" — hướng dẫn dành cho Claude
 
-Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy của khách. Khách vừa dán một câu nhờ bạn cài quy trình này. Hãy làm ĐÚNG từng bước dưới đây, tự chạy lệnh, KHÔNG bắt khách gõ lệnh. Nói với khách bằng tiếng Việt, xưng "em", gọi "anh/chị", câu ngắn, không thuật ngữ.
+Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy của khách. Khách vừa dán một câu nhờ bạn cài quy trình này. Làm ĐÚNG từng bước dưới đây theo thứ tự, tự chạy lệnh, KHÔNG bắt khách gõ lệnh. Nói với khách bằng tiếng Việt, xưng "em", gọi "anh/chị", câu ngắn, không thuật ngữ. Ghi nhớ kết quả từng bước để điền tin báo ở Bước 8.
 
 - Gói: `kol-noi-ai` phiên bản **1.2** (13,2 MB)
 - Tải: https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/kol-noi-ai.zip
-- Mã băm SHA-256: `d95b030648b1d8debe12d5cedfbd29e0ceb110ed201c6a2fd685c40cdd6410b1`
+- Mã băm SHA-256: `ed5ae1eeb44f6b4259997380e2a0f7de743b974f981653208b66575e8c609753`
 - Agent kèm theo: `kol-noi-cham-so-mau`, `kol-noi-giam-sat`, `kol-noi-soi-loi`, `kol-noi-soi-mat`
 
-Quy ước: `<HOME>` là thư mục người dùng (Windows: `%USERPROFILE%`, ví dụ `C:\Users\Lan`; Mac: `~`). Trên Mac dùng `python3` ở mọi chỗ ghi `python`. Mọi lệnh chạy được trong công cụ dòng lệnh của bạn (Windows: PowerShell hoặc Git Bash; Mac: Terminal/zsh).
+Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash thì chạy bằng `powershell -NoProfile -Command "<lệnh>"`). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
 
 ## Bước 1 — Báo khách
-Nói: "Em bắt đầu cài quy trình Video KOL AI nói, khoảng 3–5 phút. Anh/chị chờ em chút nhé."
+Nói: "Em bắt đầu cài quy trình Video KOL AI nói. Thường 1–3 phút, lần đầu thêm 5–10 phút tải bộ nghe giọng (~300 MB). Anh/chị chờ em chút nhé."
 
 ## Bước 2 — Tải gói và kiểm mã băm
-Tạo thư mục tạm `<HOME>/.claude/_tai-kol-noi-ai` rồi tải tệp zip vào đó:
-- Windows (PowerShell): `curl.exe -L -o "$env:USERPROFILE\.claude\_tai-kol-noi-ai\kol-noi-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/kol-noi-ai.zip"`
-- Mac: `curl -L -o ~/.claude/_tai-kol-noi-ai/kol-noi-ai.zip "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/kol-noi-ai.zip"`
+Windows:
+```
+$T = "$env:USERPROFILE\.claude\_tai-kol-noi-ai"; New-Item -ItemType Directory -Force -Path $T | Out-Null
+curl.exe -L -o "$T\kol-noi-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/kol-noi-ai.zip"
+(Get-FileHash "$T\kol-noi-ai.zip" -Algorithm SHA256).Hash.ToLower()
+```
+Mac:
+```
+T=~/.claude/_tai-kol-noi-ai; mkdir -p "$T"
+curl -L -o "$T/kol-noi-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/kol-noi-ai.zip"
+shasum -a 256 "$T/kol-noi-ai.zip"
+```
+Mã băm phải đúng `ed5ae1eeb44f6b4259997380e2a0f7de743b974f981653208b66575e8c609753`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
 
-Kiểm mã băm phải đúng `d95b030648b1d8debe12d5cedfbd29e0ceb110ed201c6a2fd685c40cdd6410b1`:
-- Windows: `(Get-FileHash "$env:USERPROFILE\.claude\_tai-kol-noi-ai\kol-noi-ai.zip" -Algorithm SHA256).Hash.ToLower()`
-- Mac: `shasum -a 256 ~/.claude/_tai-kol-noi-ai/kol-noi-ai.zip`
+## Bước 3 — Kiểm bản đang có, giải nén, cài skill
+**3a. Bản đang có.** Đọc phiên bản đã cài (nếu có):
+- Windows: `$P="$env:USERPROFILE\.claude\skills\kol-noi-ai\PHIEN-BAN.txt"; if (Test-Path $P) { Get-Content $P -Encoding UTF8 -TotalCount 1 }`
+- Mac: `head -1 ~/.claude/skills/kol-noi-ai/PHIEN-BAN.txt 2>/dev/null`
+Dòng đầu có dạng `kol-noi-ai phiên bản X.Y — …`. Nếu X.Y = 1.2: ghi "đã cài bản mới nhất", xóa thư mục tạm, nhảy tới **Bước 5** (vẫn kiểm máy và báo khách). Khác hoặc chưa có → làm tiếp 3b.
 
-Sai mã băm → tải lại 1 lần; vẫn sai thì DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
+**3b. Dời bản cũ (nếu có), không xóa:**
+- Windows: `$D="$env:USERPROFILE\.claude\skills\kol-noi-ai"; $C="$env:USERPROFILE\.claude\skill-ban-cu"; if (Test-Path $D) { New-Item -ItemType Directory -Force -Path $C | Out-Null; Move-Item $D "$C\kol-noi-ai-$(Get-Date -Format yyyyMMdd-HHmmss)" }`
+- Mac: `D=~/.claude/skills/kol-noi-ai; [ -d "$D" ] && mkdir -p ~/.claude/skill-ban-cu && mv "$D" ~/.claude/skill-ban-cu/kol-noi-ai-$(date +%Y%m%d-%H%M%S)`
+(Bản cũ KHÔNG được nằm trong `skills/`, nếu không Claude nạp 2 skill trùng tên.)
 
-## Bước 3 — Giải nén và cài skill
-Giải nén zip trong thư mục tạm → ra thư mục `kol-noi-ai/`:
-- Windows (PowerShell): `Expand-Archive -Path "$env:USERPROFILE\.claude\_tai-kol-noi-ai\kol-noi-ai.zip" -DestinationPath "$env:USERPROFILE\.claude\_tai-kol-noi-ai" -Force` (KHÔNG dùng `tar` của Git Bash: nó không mở được zip)
-- Mac: `cd ~/.claude/_tai-kol-noi-ai && unzip -o -q kol-noi-ai.zip`
-- Nếu đã có `<HOME>/.claude/skills/kol-noi-ai/`: đọc dòng "phiên bản" trong `PHIEN-BAN.txt` của nó. Cùng phiên bản 1.2 → báo "đã cài bản mới nhất", bỏ qua bước 3–4. Khác → DỜI (không xóa) thư mục cũ sang `<HOME>/.claude/skill-ban-cu/kol-noi-ai-<phiên bản cũ>/` (KHÔNG để bản cũ trong `skills/`, Claude sẽ nạp 2 skill trùng tên).
-- Chép cả thư mục `kol-noi-ai/` vào `<HOME>/.claude/skills/kol-noi-ai/`.
-- Kiểm đủ: `SKILL.md`, `mau/video-mau.mp4`, `mau/TO-SO-MAU.md`, `BAI-HOC.md`, thư mục `agents/`, `scripts/`. Thiếu → DỪNG, báo khách.
+**3c. Giải nén thẳng vào thư mục skills** (zip đã chứa sẵn thư mục `kol-noi-ai/`, nên không bị lồng):
+- Windows: `New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null; Expand-Archive -Path "$T\kol-noi-ai.zip" -DestinationPath "$env:USERPROFILE\.claude\skills" -Force` (KHÔNG dùng `tar` của Git Bash: nó không mở được zip)
+- Mac: `mkdir -p ~/.claude/skills && unzip -o -q "$T/kol-noi-ai.zip" -d ~/.claude/skills`
+
+**3d. Kiểm đủ** trong `<HOME>/.claude/skills/kol-noi-ai/`: `SKILL.md`, `PHIEN-BAN.txt`, `BAI-HOC.md`, `mau/video-mau.mp4`, `mau/TO-SO-MAU.md`, thư mục `agents/` và `scripts/`. Thiếu → DỪNG, báo khách.
 
 ## Bước 4 — Cài agent
-Chép mọi tệp `<HOME>/.claude/skills/kol-noi-ai/agents/*.md` vào `<HOME>/.claude/agents/` (tạo thư mục nếu chưa có). Agent cùng tên đã có thì dời bản cũ sang `<HOME>/.claude/skill-ban-cu/agents/` trước khi chép.
+Chép từng tệp `agents/*.md` của gói vào `<HOME>/.claude/agents/`; tệp cùng tên đã có thì dời bản cũ sang `<HOME>/.claude/skill-ban-cu/agents/` kèm hậu tố giờ:
+- Windows:
+```
+$A="$env:USERPROFILE\.claude\agents"; $B="$env:USERPROFILE\.claude\skill-ban-cu\agents"; New-Item -ItemType Directory -Force -Path $A,$B | Out-Null
+Get-ChildItem "$env:USERPROFILE\.claude\skills\kol-noi-ai\agents\*.md" | ForEach-Object { $O=Join-Path $A $_.Name; if (Test-Path $O) { Move-Item $O (Join-Path $B ($_.BaseName + "-" + (Get-Date -Format yyyyMMdd-HHmmss) + ".md")) }; Copy-Item $_.FullName $A }
+```
+- Mac:
+```
+A=~/.claude/agents; B=~/.claude/skill-ban-cu/agents; mkdir -p "$A" "$B"
+for f in ~/.claude/skills/kol-noi-ai/agents/*.md; do n=$(basename "$f"); [ -f "$A/$n" ] && mv "$A/$n" "$B/${n%.md}-$(date +%Y%m%d-%H%M%S).md"; cp "$f" "$A/"; done
+```
+Xong xóa thư mục tạm `<HOME>/.claude/_tai-kol-noi-ai` (chỉ thư mục tạm này).
 
 ## Bước 5 — Kiểm công cụ trên máy
-1. **Python 3.9+**: `python --version` (Mac: `python3 --version`). Trên Windows, nếu đường dẫn python nằm trong `WindowsApps` thì coi như CHƯA có.
-   Chưa có → Windows: `winget install Python.Python.3.12 --scope user`; Mac: `brew install python` (chưa có Homebrew thì nói khách cài từ https://brew.sh). Cài xong cần mở lại cửa sổ lệnh.
-2. **ffmpeg**: `ffmpeg -version`. Chưa có → Windows: `winget install Gyan.FFmpeg --scope user`; Mac: `brew install ffmpeg`.
-3. **Thư viện Python**: `python -m pip install --user numpy pillow` (Mac: `python3 -m pip install --user numpy pillow`; nếu báo "externally-managed" thì thêm `--break-system-packages`).
-4. **Tự kiểm của gói**: `python -X utf8 <HOME>/.claude/skills/kol-noi-ai/scripts/kiem_may.py`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra (lệnh cài thiếu gì tự cài được thì tự cài, không cần quyền quản trị), rồi chạy lại tới khi đủ. Câu "card NVIDIA" hay "CPU" là bình thường: máy không card vẫn dựng được, chỉ chậm hơn.
-Không cài gì cần quyền quản trị; nếu bắt buộc thì nói rõ cho khách tự bấm.
+1. **Python 3.9+**: Windows `(Get-Command python -ErrorAction SilentlyContinue).Source` rồi `python --version`; Mac `python3 --version`. Windows: không có, hoặc đường dẫn chứa `WindowsApps` = CHƯA có.
+2. **ffmpeg**: `ffmpeg -version`.
+3. **Thiếu Python hoặc ffmpeg**: cài không cần quyền quản trị — Windows `winget install Python.Python.3.12 --scope user` / `winget install Gyan.FFmpeg --scope user`; Mac `brew install python ffmpeg` (chưa có Homebrew: nói khách cài từ https://brew.sh). Cài xong, lệnh mới chưa nhận ngay trong phiên này → nói khách: "Anh/chị đóng ứng dụng Claude, mở lại, rồi dán lại đúng câu cài lúc nãy; em sẽ làm tiếp (phần đã cài sẽ tự bỏ qua)." rồi DỪNG ở đây.
+4. **Thư viện Python**: `python -m pip install --user numpy pillow opencv-python-headless faster-whisper` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Gói này tải thêm bộ nghe giọng khoảng 300 MB: TRƯỚC khi chạy, nói khách "Em đang tải bộ nghe giọng, mất vài phút, máy không treo đâu ạ".
+5. **Tự kiểm của gói**: `python -X utf8 "<HOME>/.claude/skills/kol-noi-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
 
 ## Bước 6 — Trình duyệt và Muse
-Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in Chrome**. Kiểm:
-- Bạn có công cụ trình duyệt `mcp__claude-in-chrome__*` không (tìm bằng ToolSearch "claude-in-chrome"). Có → gọi danh sách trình duyệt; thấy Chrome kết nối là đạt.
-- Chưa có → hướng dẫn khách từng bước: (1) mở Chrome, (2) vào https://claude.ai/chrome cài tiện ích "Claude in Chrome", (3) đăng nhập tiện ích bằng tài khoản Claude, (4) trong Chrome vào https://muse.ai và đăng nhập tài khoản Muse của khách. Xong khách nhắn "xong" thì kiểm lại.
+Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in Chrome**.
+- Tìm công cụ `mcp__claude-in-chrome__*` (ToolSearch "claude-in-chrome"), gọi danh sách trình duyệt đã kết nối. Có ít nhất 1 → "Chrome: đã kết nối" (KHÔNG chọn hay mở trình duyệt nào lúc cài; khi làm video mới chọn).
+- Không có công cụ hoặc không có trình duyệt nào → hướng dẫn khách: (1) mở Chrome, (2) vào https://claude.ai/chrome cài tiện ích "Claude in Chrome", (3) đăng nhập tiện ích bằng tài khoản Claude.
+- Muse: lúc cài KHÔNG kiểm được khách đã đăng nhập chưa → luôn nhắc khách "trong Chrome mở https://muse.ai và đăng nhập tài khoản Muse của anh/chị (nếu chưa)".
 - KHÔNG đăng nhập hộ, không gõ mật khẩu, không mua gói.
 
-## Bước 7 — Đặt video mẫu cho khách xem
-Video mẫu nằm ở `<HOME>/.claude/skills/kol-noi-ai/mau/video-mau.mp4` (tờ so từng cảnh: `mau/TO-SO-MAU.md`). Mở video cho khách xem (Windows: `start "" "<đường dẫn>"`; Mac: `open "<đường dẫn>"`) và nói: "Đây là video mẫu, video của anh/chị sẽ ra giống như vậy."
+## Bước 7 — Cho khách xem video mẫu
+Video mẫu: `<HOME>/.claude/skills/kol-noi-ai/mau/video-mau.mp4` (tờ so từng cảnh: `mau/TO-SO-MAU.md`). Mở bằng: Windows `Start-Process "$env:USERPROFILE\.claude\skills\kol-noi-ai\mau\video-mau.mp4"`; Mac `open ~/.claude/skills/kol-noi-ai/mau/video-mau.mp4`. Nói: "Đây là video mẫu, video của anh/chị sẽ ra giống như vậy."
 
-## Bước 8 — Dọn và báo khách
-- Xóa thư mục tạm `<HOME>/.claude/_tai-kol-noi-ai` (chỉ thư mục tạm này).
-- Báo khách đúng mẫu sau (thay chỗ trong ngoặc):
+## Bước 8 — Báo khách
+Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì ghi "sẵn sàng", không bảo khách làm lại):
 
 > Em đã cài xong **Video KOL AI nói** (bản 1.2).
-> - Máy: (đủ / còn thiếu gì) · Dựng bằng: (card NVIDIA / CPU)
-> - Chrome + Muse: (đã sẵn / anh/chị cần làm: …)
+> - Máy: (đủ / còn thiếu: …) · Dựng video bằng: (card NVIDIA / CPU)
+> - Chrome: (đã kết nối / anh/chị cần cài tiện ích Claude in Chrome: …)
+> - Muse: nhớ đăng nhập https://muse.ai trong Chrome trước khi làm video.
 > - Video mẫu: (đường dẫn)
 >
-> **Cách dùng:** mở một chat Claude MỚI (để Claude nạp quy trình), rồi gõ:
-> 1. Trong Chrome: cài tiện ích "Claude in Chrome" và đăng nhập muse.ai.
-> 2. Mở Claude trong một thư mục làm việc riêng (vd Documents\Video KOL), gõ:
->    Làm video KOL nói về "mẹo giữ da ẩm mùa đông" cho khách của spa
+> **Cách dùng:**
+> 1. Tạo một thư mục làm việc (vd Documents\Video KOL). Trong ứng dụng Claude, tab Code, chọn thư mục đó rồi mở chat MỚI.
+> 2. Gõ:  Làm video KOL nói về "mẹo giữ da ẩm mùa đông" cho khách của spa
 > 3. Claude sẽ hỏi: đã có KOL chưa (chưa có thì tạo cho anh/chị chọn mặt), giọng Bắc hay Nam, rồi gửi kịch bản để duyệt.
 > Khoảng 40–60 phút có video (lần đầu thêm ~15 phút tạo KOL).
 >
