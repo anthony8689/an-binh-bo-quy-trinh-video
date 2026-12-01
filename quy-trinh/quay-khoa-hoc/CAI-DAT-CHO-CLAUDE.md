@@ -69,7 +69,7 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-quay-khoa-hoc-ai` (chỉ thư m�
 Gói này KHÔNG dùng Muse hay Claude in Chrome: quay màn hình bằng Playwright với Google Chrome có sẵn trên máy. Kiểm có Google Chrome (Windows: thư mục `Program Files\Google\Chrome`; Mac: `/Applications/Google Chrome.app`); chưa có thì nói khách cài từ https://www.google.com/chrome. Kiểm Node.js (`node --version`); có rồi thì chạy `python -X utf8 "<HOME>/.claude/skills/quay-khoa-hoc-ai/scripts/kiem_may.py" --cai-remotion` (tải ~400 MB, báo khách trước "em đang tải bộ dựng video, mất vài phút").
 
 ## Bước 7 — Đặt video mẫu vào thư mục của khách và cho xem
-Video mẫu gốc: `<HOME>/.claude/skills/quay-khoa-hoc-ai/mau/` (`video-mau.mp4`, có gói thêm `video-mau-2.mp4` / `video-mau-edit.mp4`; tờ so từng cảnh `TO-SO-MAU.md`).
+Video mẫu gốc: `<HOME>/.claude/skills/quay-khoa-hoc-ai/mau/` (`video-mau.mp4` là video chính; gói có thể có thêm video mẫu phụ — chép TẤT CẢ tệp `.mp4` trong `mau/`; tờ so từng cảnh `TO-SO-MAU.md`).
 CHÉP các video mẫu + `TO-SO-MAU.md` vào thư mục làm việc khách đang mở Claude (thư mục hiện tại), trong thư mục con `VIDEO MAU - Video bài khóa học quay màn hình`:
 - Windows: `$M = Join-Path (Get-Location) "VIDEO MAU - Video bài khóa học quay màn hình"; New-Item -ItemType Directory -Force -Path $M | Out-Null; Copy-Item "$env:USERPROFILE\.claude\skills\quay-khoa-hoc-ai\mau\*.mp4","$env:USERPROFILE\.claude\skills\quay-khoa-hoc-ai\mau\TO-SO-MAU.md" $M`
 - Mac: `M="$PWD/VIDEO MAU - Video bài khóa học quay màn hình"; mkdir -p "$M"; cp ~/.claude/skills/quay-khoa-hoc-ai/mau/*.mp4 ~/.claude/skills/quay-khoa-hoc-ai/mau/TO-SO-MAU.md "$M/"`

@@ -73,7 +73,7 @@ Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in
 - KHÔNG đăng nhập hộ, không gõ mật khẩu, không mua gói.
 
 ## Bước 7 — Đặt video mẫu vào thư mục của khách và cho xem
-Video mẫu gốc: `<HOME>/.claude/skills/kol-noi-ai/mau/` (`video-mau.mp4`, có gói thêm `video-mau-2.mp4` / `video-mau-edit.mp4`; tờ so từng cảnh `TO-SO-MAU.md`).
+Video mẫu gốc: `<HOME>/.claude/skills/kol-noi-ai/mau/` (`video-mau.mp4` là video chính; gói có thể có thêm video mẫu phụ — chép TẤT CẢ tệp `.mp4` trong `mau/`; tờ so từng cảnh `TO-SO-MAU.md`).
 CHÉP các video mẫu + `TO-SO-MAU.md` vào thư mục làm việc khách đang mở Claude (thư mục hiện tại), trong thư mục con `VIDEO MAU - Video KOL AI nói`:
 - Windows: `$M = Join-Path (Get-Location) "VIDEO MAU - Video KOL AI nói"; New-Item -ItemType Directory -Force -Path $M | Out-Null; Copy-Item "$env:USERPROFILE\.claude\skills\kol-noi-ai\mau\*.mp4","$env:USERPROFILE\.claude\skills\kol-noi-ai\mau\TO-SO-MAU.md" $M`
 - Mac: `M="$PWD/VIDEO MAU - Video KOL AI nói"; mkdir -p "$M"; cp ~/.claude/skills/kol-noi-ai/mau/*.mp4 ~/.claude/skills/kol-noi-ai/mau/TO-SO-MAU.md "$M/"`

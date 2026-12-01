@@ -69,7 +69,7 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-nguoi-that-noi-ai` (chỉ thư m
 Gói này KHÔNG dùng Muse hay Claude in Chrome (khách tự quay video của mình). Kiểm Node.js (`node --version`). Nếu Bước 5 báo thiếu "engine dựng": báo khách "em đang cài bộ dựng video, mất vài phút" rồi chạy `python -X utf8 "<HOME>/.claude/skills/nguoi-that-noi-ai/scripts/cai_dat.py"` (KHÔNG cần đối số), xong chạy lại kiem_may.py tới khi mã 0.
 
 ## Bước 7 — Đặt video mẫu vào thư mục của khách và cho xem
-Video mẫu gốc: `<HOME>/.claude/skills/nguoi-that-noi-ai/mau/` (`video-mau.mp4`, có gói thêm `video-mau-2.mp4` / `video-mau-edit.mp4`; tờ so từng cảnh `TO-SO-MAU.md`).
+Video mẫu gốc: `<HOME>/.claude/skills/nguoi-that-noi-ai/mau/` (`video-mau.mp4` là video chính; gói có thể có thêm video mẫu phụ — chép TẤT CẢ tệp `.mp4` trong `mau/`; tờ so từng cảnh `TO-SO-MAU.md`).
 CHÉP các video mẫu + `TO-SO-MAU.md` vào thư mục làm việc khách đang mở Claude (thư mục hiện tại), trong thư mục con `VIDEO MAU - Video người thật nói va edit video quay thô`:
 - Windows: `$M = Join-Path (Get-Location) "VIDEO MAU - Video người thật nói va edit video quay thô"; New-Item -ItemType Directory -Force -Path $M | Out-Null; Copy-Item "$env:USERPROFILE\.claude\skills\nguoi-that-noi-ai\mau\*.mp4","$env:USERPROFILE\.claude\skills\nguoi-that-noi-ai\mau\TO-SO-MAU.md" $M`
 - Mac: `M="$PWD/VIDEO MAU - Video người thật nói va edit video quay thô"; mkdir -p "$M"; cp ~/.claude/skills/nguoi-that-noi-ai/mau/*.mp4 ~/.claude/skills/nguoi-that-noi-ai/mau/TO-SO-MAU.md "$M/"`
