@@ -4,7 +4,7 @@ Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy c
 
 - Gói: `quay-khoa-hoc-ai` phiên bản **1.0** (12,3 MB)
 - Tải: https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/quay-khoa-hoc/quay-khoa-hoc-ai.zip
-- Mã băm SHA-256: `b5a36401d2d9fa0362caef8d74ac57a0f35fa12d2790b7c8e5641cc8847bc746`
+- Mã băm SHA-256: `35f5fd60792c3f12208706c52684667b8bab6aca98b265dae2c6fbb82277a8f6`
 - Agent kèm theo: `quay-khoa-hoc-cham-bai`, `quay-khoa-hoc-soat-che`
 
 Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash: ghi khối lệnh ra tệp `.ps1` rồi chạy `powershell -NoProfile -ExecutionPolicy Bypass -File <tệp>`, hoặc bọc bằng nháy ĐƠN `powershell -NoProfile -Command '<lệnh>'` — nháy kép làm Bash nuốt `$`). Mỗi khối lệnh tự gán lại biến nó dùng (shell có thể mới mỗi lần). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
@@ -25,7 +25,7 @@ T=~/.claude/_tai-quay-khoa-hoc-ai; mkdir -p "$T"
 curl -L -o "$T/quay-khoa-hoc-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/quay-khoa-hoc/quay-khoa-hoc-ai.zip"
 shasum -a 256 "$T/quay-khoa-hoc-ai.zip"
 ```
-Mã băm phải đúng `b5a36401d2d9fa0362caef8d74ac57a0f35fa12d2790b7c8e5641cc8847bc746`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
+Mã băm phải đúng `35f5fd60792c3f12208706c52684667b8bab6aca98b265dae2c6fbb82277a8f6`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
 
 ## Bước 3 — Kiểm bản đang có, giải nén, cài skill
 **3a. Bản đang có.** Đọc phiên bản đã cài (nếu có):
@@ -65,12 +65,8 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-quay-khoa-hoc-ai` (chỉ thư m�
 4. **Thư viện Python**: `python -m pip install --user numpy pillow opencv-python-headless playwright psutil edge-tts` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Thư viện đã có sẵn thì pip tự bỏ qua trong vài giây, vẫn cứ chạy. Gói này còn cần Node.js + bộ dựng Remotion (~400 MB): chạy `python -X utf8 "<HOME>/.claude/skills/quay-khoa-hoc-ai/scripts/kiem_may.py" --cai-remotion` sau khi có Node.js (Windows `winget install OpenJS.NodeJS.LTS --scope user`; Mac `brew install node`). Quay màn hình hiện chỉ chạy Windows.
 5. **Tự kiểm của gói**: `python -X utf8 "<HOME>/.claude/skills/quay-khoa-hoc-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
 
-## Bước 6 — Trình duyệt và Muse
-Quy trình tạo ảnh/clip trên **Muse (muse.ai)** qua tiện ích **Claude in Chrome**.
-- Tìm công cụ `mcp__claude-in-chrome__*` (ToolSearch "claude-in-chrome"), gọi danh sách trình duyệt đã kết nối. Có ít nhất 1 → "Chrome: đã kết nối" (KHÔNG chọn hay mở trình duyệt nào lúc cài). Có từ 2 trình duyệt trở lên → nhắc khách: khi làm video, em sẽ hỏi anh/chị dùng Chrome nào (chọn cái đã đăng nhập Muse).
-- Không có công cụ hoặc không có trình duyệt nào → hướng dẫn khách: (1) mở Chrome, (2) vào https://claude.ai/chrome cài tiện ích "Claude in Chrome", (3) đăng nhập tiện ích bằng tài khoản Claude.
-- Muse: lúc cài KHÔNG kiểm được khách đã đăng nhập chưa → luôn nhắc khách "trong Chrome mở https://muse.ai và đăng nhập tài khoản Muse của anh/chị (nếu chưa)".
-- KHÔNG đăng nhập hộ, không gõ mật khẩu, không mua gói.
+## Bước 6 — Trình duyệt quay và bộ dựng
+Gói này KHÔNG dùng Muse hay Claude in Chrome: quay màn hình bằng Playwright với Google Chrome có sẵn trên máy. Kiểm có Google Chrome (Windows: thư mục `Program Files\Google\Chrome`; Mac: `/Applications/Google Chrome.app`); chưa có thì nói khách cài từ https://www.google.com/chrome. Kiểm Node.js (`node --version`); có rồi thì chạy `python -X utf8 "<HOME>/.claude/skills/quay-khoa-hoc-ai/scripts/kiem_may.py" --cai-remotion` (tải ~400 MB, báo khách trước "em đang tải bộ dựng video, mất vài phút").
 
 ## Bước 7 — Cho khách xem video mẫu
 Video mẫu: `<HOME>/.claude/skills/quay-khoa-hoc-ai/mau/video-mau.mp4` (tờ so từng cảnh: `mau/TO-SO-MAU.md`). Mở bằng: Windows `Start-Process "$env:USERPROFILE\.claude\skills\quay-khoa-hoc-ai\mau\video-mau.mp4"`; Mac `open ~/.claude/skills/quay-khoa-hoc-ai/mau/video-mau.mp4`. Nói: "Đây là video mẫu, video của anh/chị sẽ ra giống như vậy."
@@ -80,13 +76,13 @@ Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì 
 
 > Em đã cài xong **Video bài khóa học quay màn hình** (bản 1.0).
 > - Máy: (đủ / còn thiếu: …) · Dựng video bằng: (card NVIDIA / CPU)
-> - Chrome: (đã kết nối / anh/chị cần cài tiện ích Claude in Chrome: …)
-> - Muse: nhớ đăng nhập https://muse.ai trong Chrome trước khi làm video.
+> - Bộ dựng: (Node.js + Remotion đã cài / anh/chị cần cài Node.js: …) · Chrome: (có / cần cài)
+> - Giọng đọc: mặc định giọng Microsoft miễn phí; muốn giọng riêng thì đặt khóa ElevenLabs của anh/chị (em hướng dẫn khi làm bài đầu).
 > - Video mẫu: (đường dẫn)
 >
 > **Cách dùng:**
-> 1. Mở một chat Claude MỚI (tab Code) trong thư mục bạn để khóa học, gõ:  Quay bài 01 khóa "ChatGPT cho dân văn phòng": cách viết email trả lời khách
-> 2. Lần đầu Claude kiểm máy, hỏi tên thương hiệu + chữ dấu bản quyền, chỉ bạn cách đặt khóa giọng (nếu muốn giọng của chính bạn).
+> 1. Mở một chat Claude MỚI (tab Code) trong thư mục anh/chị để khóa học, gõ:  Quay bài 01 khóa "ChatGPT cho dân văn phòng": cách viết email trả lời khách
+> 2. Lần đầu Claude kiểm máy, hỏi tên thương hiệu + chữ dấu bản quyền, chỉ anh/chị cách đặt khóa giọng (nếu muốn dùng giọng của chính mình).
 > 3. Claude gửi kịch bản lời để duyệt, nhắc để trống màn quay, rồi tự quay, dựng, tự chấm và giao thanh-pham.mp4.
 > Khoảng 30–45 phút một bài 4–6 phút (máy không card lâu hơn).
 >
