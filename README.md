@@ -1,14 +1,14 @@
 # Bộ quy trình video An Bình
 
-Bộ quy trình làm video bằng AI của **An Bình AI**. Cài bằng **một câu lệnh**, máy tự tải, bung ra và cài toàn bộ skill, công cụ và video mẫu cho Claude Code.
+Quy trình làm video bằng AI của An Bình AI. **Cách cài:** mở Claude (tab Code của ứng dụng Claude), dán câu cài của quy trình anh/chị mua vào ô chat. Claude tự tải, cài skill, agent, công cụ và video mẫu.
 
-Bản 1.0 gồm:
-- **Video ảnh phối đồ**: video mẫu Noel 12 bộ, 10 điểm.
-- **Video KOL AI nói**: video mẫu Phượng, 10 điểm.
+| Quy trình | Phiên bản | Câu cài (dán vào Claude) |
+|---|---|---|
+| Video ảnh phối đồ | 1.2 | Hãy cài quy trình Video ảnh phối đồ của An Bình: đọc và làm đúng từng bước trong https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/phoi-do/CAI-DAT-CHO-CLAUDE.md |
+| Video KOL AI nói | 1.2 | Hãy cài quy trình Video KOL AI nói của An Bình: đọc và làm đúng từng bước trong https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/kol-noi/CAI-DAT-CHO-CLAUDE.md |
+| Video review resort / khu nghỉ | sắp có | — |
+| Video giới thiệu trường học / doanh nghiệp | sắp có | — |
 
-Sắp có: video review du lịch / khu nghỉ, video giới thiệu trường học / doanh nghiệp.
+Cần có: ứng dụng Claude (Claude Code), Chrome + tiện ích Claude in Chrome, tài khoản Muse (muse.ai). Máy có card NVIDIA dựng nhanh hơn; máy không card vẫn chạy được.
 
-## Cài đặt
-Mở PowerShell (không cần quyền quản trị), dán câu lệnh trong `CAU-LENH-CAI.txt`. Chạy lại đúng câu đó là cập nhật lên bản mới.
-
-Cần có: Claude Code, tiện ích Claude in Chrome, tài khoản Muse (muse.ai). Máy có card NVIDIA thì dựng nhanh hơn; máy không có card vẫn chạy được.
+Thư mục `du-phong-powershell/`: bộ cài cũ bằng PowerShell (dự phòng).
