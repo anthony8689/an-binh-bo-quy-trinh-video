@@ -4,7 +4,7 @@ Bạn là Claude (Claude Code / tab Code của ứng dụng Claude) trên máy c
 
 - Gói: `nguoi-that-noi-ai` phiên bản **1.0** (25,5 MB)
 - Tải: https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/nguoi-that-noi/nguoi-that-noi-ai.zip
-- Mã băm SHA-256: `aef66e37ad915054a4e3d6862f3dd871fd0048b353150896c7a093d6e7363164`
+- Mã băm SHA-256: `4437ee39ff5a1f38e396824f5d601d103ad4ef8165921c1be0b228030396d745`
 - Agent kèm theo: `nguoi-that-noi-cham-diem`, `nguoi-that-noi-dung`, `nguoi-that-noi-so-mau`
 
 Quy ước: `<HOME>` là thư mục người dùng (Windows: `$env:USERPROFILE`, ví dụ `C:\Users\Lan`; Mac: `~`). Lệnh Windows dưới đây là **PowerShell** (nếu công cụ dòng lệnh của bạn là Bash: ghi khối lệnh ra tệp `.ps1` rồi chạy `powershell -NoProfile -ExecutionPolicy Bypass -File <tệp>`, hoặc bọc bằng nháy ĐƠN `powershell -NoProfile -Command '<lệnh>'` — nháy kép làm Bash nuốt `$`). Mỗi khối lệnh tự gán lại biến nó dùng (shell có thể mới mỗi lần). Trên Mac dùng `python3` ở mọi chỗ ghi `python`.
@@ -25,7 +25,7 @@ T=~/.claude/_tai-nguoi-that-noi-ai; mkdir -p "$T"
 curl -L -o "$T/nguoi-that-noi-ai.zip" "https://raw.githubusercontent.com/anthony8689/an-binh-bo-quy-trinh-video/main/quy-trinh/nguoi-that-noi/nguoi-that-noi-ai.zip"
 shasum -a 256 "$T/nguoi-that-noi-ai.zip"
 ```
-Mã băm phải đúng `aef66e37ad915054a4e3d6862f3dd871fd0048b353150896c7a093d6e7363164`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
+Mã băm phải đúng `4437ee39ff5a1f38e396824f5d601d103ad4ef8165921c1be0b228030396d745`. Sai → tải lại 1 lần; vẫn sai thì xóa thư mục tạm, DỪNG, báo khách "tệp tải về bị lỗi, anh/chị nhắn người bán giúp em".
 
 ## Bước 3 — Kiểm bản đang có, giải nén, cài skill
 **3a. Bản đang có.** Đọc phiên bản đã cài (nếu có):
@@ -62,11 +62,11 @@ Xong xóa thư mục tạm `<HOME>/.claude/_tai-nguoi-that-noi-ai` (chỉ thư m
 1. **Python 3.10+**: Windows `(Get-Command python -ErrorAction SilentlyContinue).Source` rồi `python --version`; Mac `python3 --version`. Windows: không có, hoặc đường dẫn chứa `WindowsApps` = CHƯA có.
 2. **ffmpeg**: `ffmpeg -version`.
 3. **Thiếu Python hoặc ffmpeg**: cài không cần quyền quản trị — Windows `winget install Python.Python.3.12 --scope user` / `winget install Gyan.FFmpeg --scope user`; Mac `brew install python ffmpeg` (chưa có Homebrew: nói khách cài từ https://brew.sh). Cài xong, lệnh mới chưa nhận ngay trong phiên này → nói khách: "Anh/chị đóng ứng dụng Claude, mở lại, rồi dán lại đúng câu cài lúc nãy; em sẽ làm tiếp (phần đã cài sẽ tự bỏ qua)." rồi DỪNG ở đây.
-4. **Thư viện Python**: `python -m pip install --user numpy pillow requests opencv-python-headless faster-whisper edge-tts` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Thư viện đã có sẵn thì pip tự bỏ qua trong vài giây, vẫn cứ chạy. Gói này còn cần Node.js (Windows `winget install OpenJS.NodeJS.LTS --scope user`; Mac `brew install node`) và bộ dựng: chạy `python -X utf8 "<HOME>/.claude/skills/nguoi-that-noi-ai/scripts/cai_dat.py"` nếu kiem_may báo thiếu (báo khách trước: tải vài trăm MB, mất vài phút).
+4. **Thư viện Python**: `python -m pip install --user numpy pillow requests opencv-python-headless faster-whisper edge-tts google-auth playwright` (Mac: `python3 -m pip …`; báo "externally-managed" thì thêm `--break-system-packages`). Thư viện đã có sẵn thì pip tự bỏ qua trong vài giây, vẫn cứ chạy. Gói này còn cần Node.js (Windows `winget install OpenJS.NodeJS.LTS --scope user`; Mac `brew install node`) và bộ dựng: chạy `python -X utf8 "<HOME>/.claude/skills/nguoi-that-noi-ai/scripts/cai_dat.py"` nếu kiem_may báo thiếu (báo khách trước: tải vài trăm MB, mất vài phút).
 5. **Tự kiểm của gói**: `python -X utf8 "<HOME>/.claude/skills/nguoi-that-noi-ai/scripts/kiem_may.py"`. Mã 0 = đủ; mã 1 = làm theo dòng "thiếu" nó in ra rồi chạy lại tới khi đủ. "Card NVIDIA" hay "CPU" đều được: máy không card vẫn dựng, chỉ chậm hơn.
 
 ## Bước 6 — Bộ dựng
-Gói này KHÔNG dùng Muse hay Claude in Chrome (khách tự quay video của mình). Kiểm Node.js (`node --version`); chạy `python -X utf8 "<HOME>/.claude/skills/nguoi-that-noi-ai/scripts/kiem_may.py"`, thiếu bộ dựng thì chạy `scripts/cai_dat.py` của gói (báo khách trước, mất vài phút).
+Gói này KHÔNG dùng Muse hay Claude in Chrome (khách tự quay video của mình). Kiểm Node.js (`node --version`). Nếu Bước 5 báo thiếu "engine dựng": báo khách "em đang cài bộ dựng video, mất vài phút" rồi chạy `python -X utf8 "<HOME>/.claude/skills/nguoi-that-noi-ai/scripts/cai_dat.py"` (KHÔNG cần đối số), xong chạy lại kiem_may.py tới khi mã 0.
 
 ## Bước 7 — Cho khách xem video mẫu
 Video mẫu: `<HOME>/.claude/skills/nguoi-that-noi-ai/mau/video-mau.mp4` (tờ so từng cảnh: `mau/TO-SO-MAU.md`). Mở bằng: Windows `Start-Process "$env:USERPROFILE\.claude\skills\nguoi-that-noi-ai\mau\video-mau.mp4"`; Mac `open ~/.claude/skills/nguoi-that-noi-ai/mau/video-mau.mp4`. Nói: "Đây là video mẫu, video của anh/chị sẽ ra giống như vậy."
@@ -81,9 +81,8 @@ Báo đúng mẫu sau (điền chỗ trong ngoặc; dòng nào đã đạt thì 
 > - Video mẫu: (đường dẫn)
 >
 > **Cách dùng:**
-> 1. Mở một chat Claude MỚI (tab Code, chọn thư mục làm việc, vd Documents\Video), gõ:  Kiểm máy và cài gói nguoi-that-noi-ai cho tôi
-> 2. Thả file vừa quay vào thư mục đó rồi gõ:  Edit video <tên file> cho tôi, dài 30 giây
-> 3. Muốn video giới thiệu bản thân thì gõ:  Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI
+> 1. Mở một chat Claude MỚI (tab Code, chọn thư mục làm việc, vd Documents\Video), thả file vừa quay vào thư mục đó rồi gõ:  Edit video <tên file> cho tôi, dài 30 giây
+> 2. Muốn video giới thiệu bản thân thì gõ:  Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI
 > Khoảng 10 phút có video 30 giây (lần đầu thêm 10–20 phút cài phần mềm và tải mô hình nghe lời).
 >
 > Cập nhật bản mới sau này: dán lại đúng câu cài lúc nãy.
